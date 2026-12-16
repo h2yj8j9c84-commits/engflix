@@ -25,7 +25,8 @@
 ## 사전 탑재 코스 (즉시 재생)
 
 1. **Matt Cutts — Try something new for 30 days** (`UNP03fDSj1U`) — 실제 자막 타임스탬프 기준 19문장 · 핵심 표현 8개
-2. **Steve Jobs — 2005 Stanford Commencement** (`UF8uR6Z6KLc`) — 실제 연설 구간 타임스탬프 기준 22문장 · 핵심 표현 12개3. **유튜브 URL 직접 추가** — `추가` 탭에서 어떤 유튜브 영상이든 자막과 함께 레슨으로 저장
+2. **Steve Jobs — 2005 Stanford Commencement** (`UF8uR6Z6KLc`) — 실제 연설 구간 타임스탬프 기준 22문장 · 핵심 표현 12개
+3. **유튜브 URL 직접 추가** — `추가` 탭에서 어떤 유튜브 영상이든 자막과 함께 레슨으로 저장
 
 ## 폴더 구성
 
@@ -56,4 +57,3 @@ python3 -m http.server 8080
 - 타임스탬프: 각 YouTube 영상의 공개 자막(캡션) 세그먼트 시각을 문장 단위로 묶어 사용
 - 영상 제목·존재 확인: YouTube oEmbed (`UNP03fDSj1U` = TED-Ed, `UF8uR6Z6KLc` = Stanford)
 - 한국어 번역·핵심 표현·예문·단어장: 직접 작성
-

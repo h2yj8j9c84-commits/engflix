@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Engflix — 영상으로 배우는 이중자막 영어</title>
+  <meta name="description" content="유튜브·내 영상에 실시간 영어/한국어 이중자막, 구간 반복, 단어 탭 저장, 1일·3일·7일 복습까지. Engflix 영어 학습 웹앱.">
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Engflix">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div id="app" class="app">
+    <header class="topbar" id="topbar">
+      <button class="brand" id="brandBtn" type="button" aria-label="Engflix 홈">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span class="brand-word">ENGFLIX</span>
+      </button>
+      <button class="due-pill" id="duePill" type="button" aria-label="오늘의 복습으로 이동">
+        <span class="due-dot" aria-hidden="true"></span>
+        <span id="duePillText">오늘의 복습 <b>0</b></span>
+      </button>
+    </header>
+
+    <main id="main">
+      <section id="view-home" class="view active" aria-label="코스"></section>
+      <section id="view-study" class="view" aria-label="학습"></section>
+      <section id="view-review" class="view" aria-label="오늘의 복습"></section>
+      <section id="view-vocab" class="view" aria-label="내 단어장"></section>
+      <section id="view-add" class="view" aria-label="레슨 추가"></section>
+    </main>
+
+    <nav class="tabbar" id="tabbar" aria-label="주 메뉴">
+      <button class="tab active" data-nav="home" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
+        <span>코스</span>
+      </button>
+      <button class="tab" data-nav="review" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 4v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M6 20v-4h4"/></svg>
+        <span>복습</span>
+        <i class="tab-badge" id="tabBadgeReview" hidden>0</i>
+      </button>
+      <button class="tab" data-nav="vocab" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 21.5V4.5"/><path d="M9 7h6"/><path d="M9 11h4"/></svg>
+        <span>단어장</span>
+        <i class="tab-badge" id="tabBadgeVocab" hidden>0</i>
+      </button>
+      <button class="tab" data-nav="add" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+        <span>추가</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+  <aside id="wordSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetWord" hidden></aside>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    window.__ytReady = false;
+    window.__ytQueue = [];
+    window.onYouTubeIframeAPIReady = function () {
+      window.__ytReady = true;
+      var q = window.__ytQueue.slice();
+      window.__ytQueue.length = 0;
+      q.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
+    };
+  </script>
+  <script src="https://www.youtube.com/iframe_api" async></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
