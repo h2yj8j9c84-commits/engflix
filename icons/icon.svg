@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Engflix app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141927"/>
+      <stop offset="1" stop-color="#0b0d14"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff2b36"/>
+      <stop offset="0.55" stop-color="#e50914"/>
+      <stop offset="1" stop-color="#8f0309"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="0.9 0 0 0 0  0 0.04 0 0 0  0 0 0.08 0 0  0 0 0 0.55 0"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="62" y="62" width="388" height="388" rx="92" fill="url(#tile)" filter="url(#glow)"/>
+  <path d="M168 148h176v46h-130v42h114v46h-114v42h130v46H168z" fill="#ffffff"/>
+  <circle cx="366" cy="170" r="17" fill="#10b981"/>
+</svg>
